@@ -142,10 +142,11 @@ async def mpesa_callback(
         # IDEMPOTENCY
         # =================================================
 
-        if order.payment_status == "Paid":
+        # a repeated "failed" callback must not release the stock twice
+        if order.payment_status in ("Paid", "Failed"):
 
             logger.info(
-                "Order %s is already Paid. Ignoring duplicate callback.",
+                "Order %s is already processed. Ignoring duplicate callback.",
                 order.id
             )
 

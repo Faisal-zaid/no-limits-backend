@@ -1,3 +1,4 @@
+from fastapi import HTTPException
 from routes.Auth import admin_only
 from fastapi import APIRouter, Depends #the APIRouter allows us to use routes easily than relying everything in app.py
 from models import Category, get_db
@@ -74,7 +75,7 @@ def update_category(category_id:int,
                     session=Depends(get_db)):
     category=session.query(Category).filter(Category.id==category_id).first()
 
-    if not Category:
+    if not category:
         return{"message":"Category not found"}
     
     # #check to prevent duplicate values
@@ -103,6 +104,9 @@ def update_category(category_id:int,
 @router.delete("/category/{category_id}", dependencies=[admin_only])
 def delete_category(category_id,session=Depends(get_db)):
     category = session.query(Category).filter(Category.id == category_id).first()
+
+    if not category:
+        raise HTTPException(status_code=404, detail="Category not found")
 
     session.delete(category)
     session.commit()

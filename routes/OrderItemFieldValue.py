@@ -278,7 +278,7 @@ async def upload_order_item_image(
         "value_id": new_value.id
     }    
 
-@router.post("/upload-custom-image") 
+@router.post("/upload-custom-image", dependencies=[Depends(get_current_user), moderate_limit])
 def upload_custom_image( image: UploadFile = File(...), 
                         session=Depends(get_db) ): 
      if not image.content_type: 

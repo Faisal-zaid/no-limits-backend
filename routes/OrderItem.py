@@ -1,10 +1,11 @@
+from routes.Auth import admin_only
 from fastapi import APIRouter, Depends
 from models import OrderItem, get_db
 from pydantic import BaseModel
 
 from rate_limit import strict_limit, moderate_limit, low_limit
 
-router = APIRouter()
+router = APIRouter(dependencies=[admin_only])
 
 #validation
 

@@ -1,3 +1,4 @@
+from mpesa_token import callback_token
 from routes.Auth import get_current_user
 
 import os
@@ -402,7 +403,7 @@ def initiate_stk_push(
         "PartyA": phone_number,
         "PartyB": MPESA_SHORTCODE,
         "PhoneNumber": phone_number,
-        "CallBackURL": MPESA_CALLBACK_URL,
+        "CallBackURL": f"{MPESA_CALLBACK_URL}?token={callback_token()}",
         "AccountReference": f"ORDER-{order.id}",
         "TransactionDesc": f"Payment for order {order.id}"
     }

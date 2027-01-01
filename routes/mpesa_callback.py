@@ -1,3 +1,6 @@
+import hmac
+from fastapi import HTTPException
+from mpesa_token import callback_token
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.orm import Session
 
@@ -15,8 +18,12 @@ logger = logging.getLogger(__name__)
 @router.post("/mpesa/callback")
 async def mpesa_callback(
     request: Request,
-    session: Session = Depends(get_db)
+    session: Session = Depends(get_db),
+    token: str = ""
 ):
+    if not hmac.compare_digest(token.encode(), callback_token().encode()):
+        raise HTTPException(status_code=403, detail="Invalid callback token")
+
     try:
 
         # =================================================

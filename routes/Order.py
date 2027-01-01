@@ -106,8 +106,11 @@ def get_my_orders(
 
 #retrieve a single order
 @router.get("/order/{order_id}")#never forget the parameters inside
-def get_order(order_id, session=Depends(get_db)):
+def get_order(order_id: int, session=Depends(get_db), current_user: User = Depends(get_current_user)):
     order=session.query(Order).filter(Order.id==order_id).first()
+    # same answer for "missing" and "not yours"
+    if not order or (current_user.role != "admin" and order.user_id != current_user.id):
+        raise HTTPException(status_code=404, detail="Order not found")
     return order
 
 #update a single order. Admin can update status of the order 

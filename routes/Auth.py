@@ -62,7 +62,7 @@ async def login(response: Response,form_data:Annotated[OAuth2PasswordRequestForm
           User.username == form_data.username
            ).first()
      if not user:
-        raise HTTPException(status_code=400,detail="incorrect username")
+        raise HTTPException(status_code=400,detail="Incorrect username or password")
      
 
     #verify  password using bycrpt
@@ -70,7 +70,7 @@ async def login(response: Response,form_data:Annotated[OAuth2PasswordRequestForm
      password_matches=pwd_context.verify(form_data.password,user.hashed_password)
 
      if not password_matches:
-            raise HTTPException(status_code=400, detail="Incorrect password")
+            raise HTTPException(status_code=400, detail="Incorrect username or password")
 
     #creatte the jtw
      expire_time=datetime.now(timezone.utc)+timedelta(minutes=15)

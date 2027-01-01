@@ -118,6 +118,16 @@ CATALOGUE = [
             ('Invitation wording', 'textarea', True, None, []),
         ]),
     ]),
+    ('Photo Gifts', 'Personal Keepsakes', 'Turn favourite photos into gifts.', [
+        ('Framed Photo Print', 'High-quality print in a ready-to-hang frame.', 1800, 50, [
+            ('Frame size', 'dropdown', True, None, ['A5', 'A4', 'A3']),
+            ('Upload your photo', 'image', False, None, []),
+        ]),
+        ('Photo Cushion', 'Soft cushion printed with your photo.', 1500, 40, [
+            ('Upload your photo', 'image', False, None, []),
+            ('Personal message', 'textarea', False, None, []),
+        ]),
+    ]),
 ]
 
 

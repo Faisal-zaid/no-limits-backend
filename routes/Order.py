@@ -1,3 +1,4 @@
+from routes.Auth import admin_only
 from fastapi import APIRouter, Depends,HTTPException #the APIRouter allows us to use routes easily than relying everything in app.py
 from models import Order, get_db, User
 from pydantic import BaseModel
@@ -19,7 +20,7 @@ class OrderStatusSchema(BaseModel):
     status: str      #separate schema for when an admin is changing status of item
 
 #create a single product 
-@router.post("/order")
+@router.post("/order", dependencies=[admin_only])
 def create_order(order:OrderSchema, session=Depends(get_db)):
     #this is where i will come to use sqlalchemy to create records
     #now the actual code to create records
@@ -144,7 +145,7 @@ def update_order(order_id, data:OrderSchema, session=Depends(get_db),current_use
     return{"message":"order updated successfully"}      
 
 #delete a single order. This end point may never be used since orders are rarely deleted. So i just have it here incase i need to ever use it
-@router.delete("/order/{order_id}")
+@router.delete("/order/{order_id}", dependencies=[admin_only])
 def delete_order(order_id,session=Depends(get_db)):
     order = session.query(Order).filter(Order.id == order_id).first()
 

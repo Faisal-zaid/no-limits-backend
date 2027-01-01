@@ -1,3 +1,4 @@
+from routes.Auth import admin_only
 from fastapi import APIRouter, Depends, Query #the APIRouter allows us to use routes easily than relying everything in app.py
 from models import Product, get_db
 from pydantic import BaseModel
@@ -19,7 +20,7 @@ class ProductSchema(BaseModel):
     stock: int
     image:str
 #create a single product 
-@router.post("/product")
+@router.post("/product", dependencies=[admin_only])
 def create_product(name:str=Form(...),
                    category_id:int=Form(...),
                    base_price:int=Form(...),
@@ -101,7 +102,7 @@ def get_product(product_id, session=Depends(get_db)):
     return product
 
 #update a single product
-@router.patch("/product/{product_id}")
+@router.patch("/product/{product_id}", dependencies=[admin_only])
 def update_product(product_id:int,
                    name:str=Form(...),
                    category_id:int=Form(...),
@@ -147,7 +148,7 @@ def update_product(product_id:int,
         "stock": product.stock}      
 
 #delete a single product
-@router.delete("/product/{product_id}")
+@router.delete("/product/{product_id}", dependencies=[admin_only])
 def delete_product(product_id,session=Depends(get_db)):
     product = session.query(Product).filter(Product.id == product_id).first()
 

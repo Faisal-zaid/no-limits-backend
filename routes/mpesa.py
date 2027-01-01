@@ -1,3 +1,4 @@
+from routes.Auth import get_current_user
 
 import os
 import base64
@@ -17,7 +18,8 @@ from pydantic import BaseModel
 
 from models import (
     get_db,
-    Order
+    Order,
+    User
 )
 
 import logging
@@ -236,7 +238,8 @@ def generate_password():
 @router.post("/mpesa/stkpush")
 def initiate_stk_push(
     data: STKPushRequest,
-    session=Depends(get_db)
+    session=Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     logger.info("========== STK PUSH START ==========")
     logger.info("Order ID: %s", data.order_id)
@@ -252,7 +255,7 @@ def initiate_stk_push(
         .first()
     )
 
-    if not order:
+    if not order or (current_user.role != "admin" and order.user_id != current_user.id):
         logger.error("Order %s not found", data.order_id)
 
         raise HTTPException(
@@ -599,7 +602,8 @@ def initiate_stk_push(
 @router.get("/mpesa/payment-status/{order_id}")
 def get_payment_status(
     order_id: int,
-    session=Depends(get_db)
+    session=Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     order = (
         session.query(Order)
@@ -607,7 +611,7 @@ def get_payment_status(
         .first()
     )
 
-    if not order:
+    if not order or (current_user.role != "admin" and order.user_id != current_user.id):
         raise HTTPException(
             status_code=404,
             detail="Order not found."

@@ -143,7 +143,10 @@ async def mpesa_callback(
         # =================================================
 
         # a repeated "failed" callback must not release the stock twice
-        if order.payment_status in ("Paid", "Failed"):
+        released = order.payment_status in ("Expired", "Cancelled")
+
+        # money that arrives after the stock was released must still be recorded
+        if order.payment_status in ("Paid", "Failed") or (released and str(result_code) != "0"):
 
             logger.info(
                 "Order %s is already processed. Ignoring duplicate callback.",
@@ -243,9 +246,10 @@ async def mpesa_callback(
                     order_item.quantity
                 )
 
-                product.reserved_stock -= (
-                    order_item.quantity
-                )
+                if not released:
+                    product.reserved_stock -= (
+                        order_item.quantity
+                    )
 
                 if product.stock < 0:
                     product.stock = 0

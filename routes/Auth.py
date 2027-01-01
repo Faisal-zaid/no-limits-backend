@@ -133,7 +133,13 @@ async def get_current_user(request: Request,
 async def read_users_me(current_user:Annotated[User,
                                                Depends(get_current_user)]):
     #this code only runs if token was valid
-    return current_user
+    #never return the password hash
+    return {
+        "id": current_user.id,
+        "username": current_user.username,
+        "email": current_user.email,
+        "role": current_user.role
+    }
 
 #authorization dependancy helper
 class RoleChecker:

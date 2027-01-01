@@ -51,6 +51,29 @@ CATALOGUE = [
             ('Upload your logo or artwork', 'image', False, None, []),
         ]),
     ]),
+    ('Business Stationery', 'Office Print Essentials', 'Printed stationery that keeps your business looking consistent.', [
+        ('Business Cards (100 pack)', 'Full-colour double-sided cards on 350gsm stock.', 1500, 200, [
+            ('Finish', 'dropdown', True, None, ['Matte', 'Gloss']),
+            ('Full name', 'text', True, None, []),
+            ('Job title', 'text', False, None, []),
+            ('Phone number', 'number', True, '0712345678', []),
+        ]),
+        ('Branded Letterheads (100 pack)', 'A4 letterheads printed on 100gsm paper.', 2000, 150, [
+            ('Company name', 'text', True, None, []),
+            ('Upload your logo or artwork', 'image', False, None, []),
+        ]),
+    ]),
+    ('Drinkware', 'Mugs & Tumblers', 'Personalised cups for the office, gifts, and events.', [
+        ('Custom Ceramic Mug', '11oz ceramic mug with wraparound print.', 700, 200, [
+            ('Mug colour', 'dropdown', True, None, ['White', 'Black inside', 'Red inside']),
+            ('Text on mug', 'text', False, None, []),
+            ('Upload your logo or artwork', 'image', False, None, []),
+        ]),
+        ('Travel Coffee Tumbler', '400ml insulated tumbler with leak-resistant lid.', 1600, 80, [
+            ('Colour', 'dropdown', True, None, ['Black', 'White', 'Navy Blue', 'Red', 'Grey']),
+            ('Upload your logo or artwork', 'image', False, None, []),
+        ]),
+    ]),
 ]
 
 

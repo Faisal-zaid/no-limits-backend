@@ -1,3 +1,4 @@
+from fastapi import HTTPException
 from routes.Auth import admin_only
 from fastapi import APIRouter, Depends,HTTPException #the APIRouter allows us to use routes easily than relying everything in app.py
 from models import Order, get_db, User
@@ -151,6 +152,9 @@ def update_order(order_id, data:OrderSchema, session=Depends(get_db),current_use
 @router.delete("/order/{order_id}", dependencies=[admin_only])
 def delete_order(order_id,session=Depends(get_db)):
     order = session.query(Order).filter(Order.id == order_id).first()
+
+    if not order:
+        raise HTTPException(status_code=404, detail="Order not found")
 
     session.delete(order)
     session.commit()

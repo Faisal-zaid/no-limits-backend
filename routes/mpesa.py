@@ -1,3 +1,4 @@
+from stock import expire_old_reservations
 from mpesa_token import callback_token
 from routes.Auth import get_current_user
 
@@ -250,6 +251,8 @@ def initiate_stk_push(
     # FIND ORDER
     # =================================================
 
+    expire_old_reservations(session)
+
     order = (
         session.query(Order)
         .filter(Order.id == data.order_id)
@@ -280,6 +283,9 @@ def initiate_stk_push(
             status_code=400,
             detail="This order has already been paid."
         )
+
+    if order.status == "Cancelled":
+        raise HTTPException(status_code=400, detail="This order was cancelled or has expired. Please check out again.")
 
     # a failed payment released the stock, so reserve it again before retrying
     retrying = order.payment_status == "Failed"

@@ -131,6 +131,44 @@ CATALOGUE = [
 ]
 
 
+# Public domain / CC0 photos, so no attribution is required
+CATEGORY_IMAGES = {
+    'Custom Apparel': 'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA0L2JzMjIyLWltYWdlLmpwZw.jpg',
+    'Corporate Merchandise': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Lumitech_branded_merchandise_and_software_development_materials.jpg/960px-Lumitech_branded_merchandise_and_software_development_materials.jpg',
+    'Signage & Displays': 'https://live.staticflickr.com/65535/51902101705_423c615701_b.jpg',
+    'Business Stationery': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/A_notebook_with_paint_brushes.jpg/960px-A_notebook_with_paint_brushes.jpg',
+    'Drinkware': 'https://live.staticflickr.com/4471/37105227423_df235c614a_b.jpg',
+    'Bags & Accessories': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Baghashtag-Kanvas-Bez-Canta.jpg/960px-Baghashtag-Kanvas-Bez-Canta.jpg',
+    'Awards & Trophies': 'https://upload.wikimedia.org/wikipedia/commons/1/1d/Smithsonian_-_NMAAHC_-_Trophy_awarded_to_golfer_Ethel_Funches_-_NMAAHC_2015.249.1ab.jpg',
+    'Stickers & Labels': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Hackover_2023_Sticker_Box.jpg/960px-Hackover_2023_Sticker_Box.jpg',
+    'Event Materials': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Souvenir_Wikimania_Stockholm_2019.jpg/960px-Souvenir_Wikimania_Stockholm_2019.jpg',
+    'Photo Gifts': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Wall-Images.jpg/960px-Wall-Images.jpg',
+}
+
+PRODUCT_IMAGES = {
+    'Custom Branded Crewneck Hoodie': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Hoodie_m7agar.jpg/960px-Hoodie_m7agar.jpg',
+    'Corporate Polo T-Shirt': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Fumarel_piqu%C3%A9_polo_shirt.jpg/960px-Fumarel_piqu%C3%A9_polo_shirt.jpg',
+    'Insulated Stainless Steel Water Bottle': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Metal_Water_Bottles.jpeg/960px-Metal_Water_Bottles.jpeg',
+    'Custom Hardcover Executive Notebook': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Hand-notes-holding-things_%2823697679404%29.jpg/960px-Hand-notes-holding-things_%2823697679404%29.jpg',
+    'Pull-Up Roll-Up Banner': 'https://live.staticflickr.com/281/32526558311_240d3e4925_b.jpg',
+    'Custom Outdoor Tear-Drop Feather Flag': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/A_flurry_of_green_flags._%2816259398091%29.jpg/960px-A_flurry_of_green_flags._%2816259398091%29.jpg',
+    'Business Cards (100 pack)': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/WMW_business_card.png/960px-WMW_business_card.png',
+    'Branded Letterheads (100 pack)': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Jacobs_Candy_Company_New_Orleans_letterhead_November_1920.png/960px-Jacobs_Candy_Company_New_Orleans_letterhead_November_1920.png',
+    'Custom Ceramic Mug': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Coffee_beans_and_white_mug.jpg/960px-Coffee_beans_and_white_mug.jpg',
+    'Travel Coffee Tumbler': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Lumitech_branded_merchandise_and_software_development_materials.jpg/960px-Lumitech_branded_merchandise_and_software_development_materials.jpg',
+    'Canvas Tote Bag': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Baghashtag-Kanvas-Bez-Canta.jpg/960px-Baghashtag-Kanvas-Bez-Canta.jpg',
+    'Embroidered Baseball Cap': 'https://upload.wikimedia.org/wikipedia/commons/e/eb/Baseball_cap.jpg',
+    'Crystal Glass Award': 'https://upload.wikimedia.org/wikipedia/commons/1/1d/Smithsonian_-_NMAAHC_-_Trophy_awarded_to_golfer_Ethel_Funches_-_NMAAHC_2015.249.1ab.jpg',
+    'Wooden Recognition Plaque': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/021824gar015_Image_of_Curatorial_Object_%2854689673755%29.jpg/960px-021824gar015_Image_of_Curatorial_Object_%2854689673755%29.jpg',
+    'Die-Cut Vinyl Stickers (50 pack)': 'https://live.staticflickr.com/5478/11223980945_e4b409aeb8_b.jpg',
+    'Product Labels (100 pack)': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Jar_filled_with_hagelslag%2C_2025%2C_Singapore.jpg/960px-Jar_filled_with_hagelslag%2C_2025%2C_Singapore.jpg',
+    'Printed Lanyards (25 pack)': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/LinuxDay_Milano_2022_gadget_lanyard.jpg/960px-LinuxDay_Milano_2022_gadget_lanyard.jpg',
+    'Invitation Cards (50 pack)': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/March_2019_Operation_Royal_Charm_Wedding_Invitation_%2847389166892%29.jpg/960px-March_2019_Operation_Royal_Charm_Wedding_Invitation_%2847389166892%29.jpg',
+    'Framed Photo Print': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Romanian_Revival_wooden_frame_sold_at_a_flea_markets_at_Romexpo_in_Bucharest.jpg/960px-Romanian_Revival_wooden_frame_sold_at_a_flea_markets_at_Romexpo_in_Bucharest.jpg',
+    'Photo Cushion': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Crochet_pillow.jpg/960px-Crochet_pillow.jpg',
+}
+
+
 def create_admin(db):
     if not ADMIN_USERNAME or not ADMIN_EMAIL or not ADMIN_PASSWORD:
         print("Skipping admin creation: ADMIN_USERNAME, ADMIN_EMAIL, or ADMIN_PASSWORD not set in environment.")
@@ -192,6 +230,9 @@ def seed_categories_and_products(db):
             category = Category(name=cat_name, subheading=subheading, description=cat_description)
             db.add(category)
             db.flush()
+        # Fills a blank image only, so one uploaded by an admin is kept
+        if not category.image:
+            category.image = CATEGORY_IMAGES.get(cat_name)
 
         for name, description, price, stock, fields in products:
             product = db.query(Product).filter(Product.name == name, Product.category_id == category.id).first()
@@ -200,6 +241,8 @@ def seed_categories_and_products(db):
                                   base_price=price, stock=stock, reserved_stock=0)
                 db.add(product)
                 db.flush()
+            if not product.image:
+                product.image = PRODUCT_IMAGES.get(name)
 
             for label, field_type, required, placeholder, options in fields:
                 field = db.query(ProductField).filter(ProductField.product_id == product.id, ProductField.label == label).first()

@@ -119,6 +119,12 @@ async def custom_callback(request:Request,response,pexpire:int):
 
 
 
+# no rate limit here: Docker calls this every few seconds
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+
 #apply to a route using custom identifier and callback in 
 #create routes and access resources 
 @app.get("/",

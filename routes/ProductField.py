@@ -51,6 +51,11 @@ def get_productsfield(session=Depends(get_db)):
     productsfield=session.query(ProductField).all()
     return productsfield
 
+#retrieve the fields of one product (used by the admin screen)
+@router.get("/productfield/product/{product_id}")
+def get_fields_for_product(product_id: int, session=Depends(get_db)):
+    return session.query(ProductField).filter(ProductField.product_id == product_id).all()
+
 #retrieve a single product
 @router.get("/productfield/{productfield_id}")#never forget the parameters inside
 def get_productfield(productfield_id, session=Depends(get_db)):

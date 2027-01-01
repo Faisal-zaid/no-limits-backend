@@ -1,3 +1,4 @@
+from fastapi import HTTPException
 from routes.Auth import admin_only
 from fastapi import APIRouter, Depends, Query #the APIRouter allows us to use routes easily than relying everything in app.py
 from models import Product, get_db
@@ -151,6 +152,9 @@ def update_product(product_id:int,
 @router.delete("/product/{product_id}", dependencies=[admin_only])
 def delete_product(product_id,session=Depends(get_db)):
     product = session.query(Product).filter(Product.id == product_id).first()
+
+    if not product:
+        raise HTTPException(status_code=404, detail="Product not found")
 
     session.delete(product)
     session.commit()

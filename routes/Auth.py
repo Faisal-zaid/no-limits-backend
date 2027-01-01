@@ -160,6 +160,7 @@ class RoleChecker:
 #create specific permission gates
 allow_admin=RoleChecker(["admin"])
 allow_any_user=RoleChecker(["admin","customer"])
+admin_only=Depends(allow_admin)
 
 #endpoint for promoting a user to admin
 

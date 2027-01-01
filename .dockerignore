@@ -1,9 +1,14 @@
-.venv
-__pycache__
+__pycache__/
+**/__pycache__/
 *.pyc
 .git
 .gitignore
 .env
 .env.*
+.venv
 *.db
+*.zip
 .pytest_cache
+Dockerfile
+docker-compose.yml
+.dockerignore

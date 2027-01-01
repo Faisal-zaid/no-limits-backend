@@ -1,3 +1,4 @@
+from stock import expire_old_reservations
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -59,6 +60,9 @@ def checkout(
             status_code=400,
             detail="Your cart is empty."
         )
+
+    # free stock held by orders that were never paid
+    expire_old_reservations(session)
 
     # AGGREGATE QUANTITIES
     #

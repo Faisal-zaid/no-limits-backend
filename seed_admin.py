@@ -74,6 +74,27 @@ CATALOGUE = [
             ('Upload your logo or artwork', 'image', False, None, []),
         ]),
     ]),
+    ('Bags & Accessories', 'Carry Your Brand', 'Branded bags, caps, and everyday accessories.', [
+        ('Canvas Tote Bag', 'Durable cotton canvas bag with screen printing.', 900, 150, [
+            ('Bag colour', 'dropdown', True, None, ['Natural', 'Black']),
+            ('Upload your logo or artwork', 'image', False, None, []),
+        ]),
+        ('Embroidered Baseball Cap', 'Adjustable cap with embroidered logo.', 1000, 120, [
+            ('Colour', 'dropdown', True, None, ['Black', 'White', 'Navy Blue', 'Red', 'Grey']),
+            ('Embroidery text', 'text', False, None, []),
+        ]),
+    ]),
+    ('Awards & Trophies', 'Recognise Achievement', 'Engraved awards for staff, schools, and sports.', [
+        ('Crystal Glass Award', 'Engraved crystal award in a presentation box.', 4500, 25, [
+            ('Recipient name', 'text', True, None, []),
+            ('Award message', 'textarea', True, None, []),
+            ('Award date', 'date', False, None, []),
+        ]),
+        ('Wooden Recognition Plaque', 'Hardwood plaque with an engraved metal plate.', 3000, 40, [
+            ('Recipient name', 'text', True, None, []),
+            ('Plaque message', 'textarea', True, None, []),
+        ]),
+    ]),
 ]
 
 

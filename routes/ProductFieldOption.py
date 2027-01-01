@@ -1,3 +1,4 @@
+from routes.Auth import admin_only
 from fastapi import APIRouter, Depends #the APIRouter allows us to use routes easily than relying everything in app.py
 from models import ProductFieldOption, get_db
 from pydantic import BaseModel
@@ -12,7 +13,7 @@ class ProductFieldOptionSchema(BaseModel):
     field_id: int
     
 #create a single product-field-option
-@router.post("/productfieldoption")
+@router.post("/productfieldoption", dependencies=[admin_only])
 def create_productfieldoption(productfieldoption:ProductFieldOptionSchema, session=Depends(get_db)):
     #this is where i will come to use sqlalchemy to create records
     #now the actual code to create records
@@ -52,7 +53,7 @@ def get_productfieldoption(productfieldoption_id, session=Depends(get_db)):
     return productfieldoption
 
 #update a single productfieldoption
-@router.patch("/productfieldoption/{productfieldoption_id}")
+@router.patch("/productfieldoption/{productfieldoption_id}", dependencies=[admin_only])
 def update_productfieldoption(productfieldoption_id, data:ProductFieldOptionSchema, session=Depends(get_db)):
     productfieldoption=session.query(ProductFieldOption).filter(ProductFieldOption.id==productfieldoption_id).first()
 
@@ -78,7 +79,7 @@ def update_productfieldoption(productfieldoption_id, data:ProductFieldOptionSche
     return{"message":"product-field-option updated successfully"}      
 
 #delete a single product
-@router.delete("/productfieldoption/{productfieldoption_id}")
+@router.delete("/productfieldoption/{productfieldoption_id}", dependencies=[admin_only])
 def delete_productfieldoption(productfieldoption_id,session=Depends(get_db)):
     productfieldoption = session.query(ProductFieldOption).filter(ProductFieldOption.id == productfieldoption_id).first()
 

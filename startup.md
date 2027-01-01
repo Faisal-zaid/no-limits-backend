@@ -1,3 +1,12 @@
-python reset_db.py && python -c "from alembic.config import Config; from alembic import command; alembic_cfg = Config('alembic.ini'); command.upgrade(alembic_cfg, 'head')" && python seed_admin.py && uvicorn app:app --host 0.0.0.0 --port $PORT           
+# Start commands
 
-#the line above is my backup start command incase it breaks and below is the ctual startup i should use 
+## Local
+    docker compose up -d --build
+
+## Render (Docker runtime)
+Leave the Docker Command empty. The image runs migrations, seeds and starts.
+
+## Render (Python runtime)
+    alembic upgrade head && uvicorn app:app --host 0.0.0.0 --port $PORT
+
+Never put `reset_db.py` in a start command: it deletes the whole database.

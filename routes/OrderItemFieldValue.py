@@ -1,3 +1,4 @@
+from routes.Auth import admin_only, get_current_user
 from fastapi import APIRouter, Depends, UploadFile, File, Form, HTTPException
 from models import OrderItemFieldValue, get_db, ProductField
 from pydantic import BaseModel
@@ -23,7 +24,7 @@ class OrderItemFieldValueSchema(BaseModel):
 
 #create rooute
 
-@router.post("/orderitemfieldvalue")
+@router.post("/orderitemfieldvalue", dependencies=[admin_only])
 def create_order_item_field_value(
     data: OrderItemFieldValueSchema,
     session=Depends(get_db)
@@ -48,7 +49,7 @@ def create_order_item_field_value(
 
 #get all items
 
-@router.get("/orderitemfieldvalue")
+@router.get("/orderitemfieldvalue", dependencies=[admin_only])
 def get_order_item_field_values(
     session=Depends(get_db)
 ):
@@ -61,7 +62,7 @@ def get_order_item_field_values(
 
 # GET ONE ORDER ITEM FIELD VALUE
 
-@router.get("/orderitemfieldvalue/{value_id}")
+@router.get("/orderitemfieldvalue/{value_id}", dependencies=[admin_only])
 def get_order_item_field_value(
     value_id: int,
     session=Depends(get_db)
@@ -82,7 +83,7 @@ def get_order_item_field_value(
 
 #get one item
 
-@router.get("/orderitemfieldvalue/orderitem/{order_item_id}")
+@router.get("/orderitemfieldvalue/orderitem/{order_item_id}", dependencies=[admin_only])
 def get_values_by_order_item(
     order_item_id: int,
     session=Depends(get_db)
@@ -111,7 +112,7 @@ def get_values_by_order_item(
 
 # UPDATE ORDER ITEM FIELD VALUE
 
-@router.patch("/orderitemfieldvalue/{value_id}")
+@router.patch("/orderitemfieldvalue/{value_id}", dependencies=[admin_only])
 def update_order_item_field_value(
     value_id: int,
     data: OrderItemFieldValueSchema,
@@ -143,7 +144,7 @@ def update_order_item_field_value(
 
 #delte items
 
-@router.delete("/orderitemfieldvalue/{value_id}")
+@router.delete("/orderitemfieldvalue/{value_id}", dependencies=[admin_only])
 def delete_order_item_field_value(
     value_id: int,
     session=Depends(get_db)
@@ -168,7 +169,7 @@ def delete_order_item_field_value(
         "message": "Order item field value deleted successfully"
     }
 
-@router.post("/orderitemfieldvalue/image")
+@router.post("/orderitemfieldvalue/image", dependencies=[admin_only])
 async def upload_order_item_image(
     order_item_id: int = Form(...),
     product_field_id: int = Form(...),

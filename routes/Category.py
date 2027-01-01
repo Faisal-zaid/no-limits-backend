@@ -1,3 +1,4 @@
+from routes.Auth import admin_only
 from fastapi import APIRouter, Depends #the APIRouter allows us to use routes easily than relying everything in app.py
 from models import Category, get_db
 from pydantic import BaseModel
@@ -17,7 +18,7 @@ class CategorySchema(BaseModel):
     image:str
     subheading:str
 #create a single category 
-@router.post("/category")
+@router.post("/category", dependencies=[admin_only])
 def create_category(name:str=Form(...),
                     description:str=Form(...),
                     subheading:str=Form(...),
@@ -64,7 +65,7 @@ def get_category(category_id, session=Depends(get_db)):
     return category
 
 #update a single category
-@router.patch("/category/{category_id}")
+@router.patch("/category/{category_id}", dependencies=[admin_only])
 def update_category(category_id:int, 
                     name:str=Form(...),
                     description:str=Form(...),
@@ -99,7 +100,7 @@ def update_category(category_id:int,
     return{"message":"category updated successfully"}      
 
 #delete a single category
-@router.delete("/category/{category_id}")
+@router.delete("/category/{category_id}", dependencies=[admin_only])
 def delete_category(category_id,session=Depends(get_db)):
     category = session.query(Category).filter(Category.id == category_id).first()
 

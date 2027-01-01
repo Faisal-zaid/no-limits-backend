@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 from passlib.context import CryptContext
-from models import Category, Product, Session, User, engine, Base
+from models import Category, Product, Session, User
 
 load_dotenv()
 
@@ -159,7 +159,6 @@ def seed_categories_and_products(db):
 
 
 def seed_database():
-    Base.metadata.create_all(bind=engine)
     db = Session()
     try:
         print("Starting database seeding...")

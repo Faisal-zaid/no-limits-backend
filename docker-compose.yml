@@ -30,6 +30,15 @@ services:
 
   api:
     build: .
+    develop:
+      watch:
+        - action: rebuild
+          path: .
+          ignore:
+            - .git/
+            - .env
+            - .venv/
+            - __pycache__/
     container_name: no_limits_api
     restart: unless-stopped
     ports:

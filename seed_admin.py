@@ -95,6 +95,29 @@ CATALOGUE = [
             ('Plaque message', 'textarea', True, None, []),
         ]),
     ]),
+    ('Stickers & Labels', 'Packaging & Promotion', 'Custom cut stickers and product labels.', [
+        ('Die-Cut Vinyl Stickers (50 pack)', 'Waterproof vinyl stickers cut to your shape.', 1200, 150, [
+            ('Size', 'dropdown', True, None, ['5cm', '7cm', '10cm']),
+            ('Upload your logo or artwork', 'image', False, None, []),
+        ]),
+        ('Product Labels (100 pack)', 'Self-adhesive labels for jars, bottles, and boxes.', 1000, 150, [
+            ('Shape', 'dropdown', True, None, ['Round', 'Square', 'Rectangle']),
+            ('Label text', 'text', False, None, []),
+            ('Upload your logo or artwork', 'image', False, None, []),
+        ]),
+    ]),
+    ('Event Materials', 'Make Events Memorable', 'Printed items for conferences, weddings, and launches.', [
+        ('Printed Lanyards (25 pack)', 'Polyester lanyards with full-length branding.', 2500, 60, [
+            ('Colour', 'dropdown', True, None, ['Black', 'White', 'Navy Blue', 'Red', 'Grey']),
+            ('Printed text', 'text', True, None, []),
+            ('Event date', 'date', False, None, []),
+        ]),
+        ('Invitation Cards (50 pack)', 'Premium printed invitations with envelopes.', 3500, 60, [
+            ('Event title', 'text', True, None, []),
+            ('Event date', 'date', False, None, []),
+            ('Invitation wording', 'textarea', True, None, []),
+        ]),
+    ]),
 ]
 
 

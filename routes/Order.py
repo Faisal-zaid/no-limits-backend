@@ -1,3 +1,4 @@
+from stock import release_reservation
 from fastapi import HTTPException
 from routes.Auth import admin_only
 from fastapi import APIRouter, Depends,HTTPException #the APIRouter allows us to use routes easily than relying everything in app.py
@@ -140,6 +141,8 @@ def update_order(order_id, data:OrderSchema, session=Depends(get_db),current_use
     order.customer_email=data.customer_email
     order.customer_phone=data.customer_phone
     order.status = data.status
+    if data.status == "Cancelled":
+        release_reservation(session, order, "Cancelled")
         # if data.description is not None:
         #     Category.description==data.description
 
@@ -199,6 +202,8 @@ def update_order_status(
         )
 
     order.status = data.status
+    if data.status == "Cancelled":
+        release_reservation(session, order, "Cancelled")
 
     session.commit()
     session.refresh(order)

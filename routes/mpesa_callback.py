@@ -199,6 +199,11 @@ async def mpesa_callback(
                 mpesa_receipt_number
             )
 
+            paid = next((i.get("Value") for i in items if i.get("Name") == "Amount"), None)
+            if paid is None or float(paid) < order.total_price:
+                logger.error("Order %s: paid amount %s is below the total", order.id, paid)
+                return {"ResultCode": 1, "ResultDesc": "Amount mismatch"}
+
             # =================================================
             # MARK ORDER PAID
             # =================================================

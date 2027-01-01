@@ -73,6 +73,24 @@ The frontend will then be available on:
 http://localhost:3000
 ```
 
+## Running with Docker
+
+```bash
+cp .env.example .env   # fill in your values
+docker compose up -d --build
+```
+
+The API is on http://localhost:8000 and its docs on http://localhost:8000/docs.
+Leave `DATABASE_URL` and `REDIS_URL` to `.env.docker`, which overrides `.env` locally.
+
+Local test customer: `test_customer` / `Test1234!`
+
+```bash
+docker compose logs -f api   # logs
+docker compose watch         # rebuild when code changes
+docker compose down          # stop, keeping data
+```
+
 ## Technologies used
 
 Github

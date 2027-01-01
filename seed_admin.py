@@ -168,6 +168,22 @@ def create_admin(db):
     print(f"Admin '{admin.username}' created successfully.")
 
 
+def create_test_customer(db):
+    # Only created when all three variables are set, so production stays clean
+    username = os.getenv("TEST_CUSTOMER_USERNAME")
+    email = os.getenv("TEST_CUSTOMER_EMAIL")
+    password = os.getenv("TEST_CUSTOMER_PASSWORD")
+    if not username or not email or not password:
+        return
+
+    if db.query(User).filter((User.username == username) | (User.email == email)).first():
+        return
+
+    db.add(User(username=username, email=email, hashed_password=pwd_context.hash(password), role="customer"))
+    db.commit()
+    print(f"Test customer '{username}' created.")
+
+
 def seed_categories_and_products(db):
     # Only adds what is missing, so it is safe to run on every start
     for cat_name, subheading, cat_description, products in CATALOGUE:
@@ -205,6 +221,7 @@ def seed_database():
     try:
         print("Starting database seeding...")
         create_admin(db)
+        create_test_customer(db)
         seed_categories_and_products(db)
         print("Database seeding completed successfully.")
     finally:

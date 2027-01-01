@@ -24,6 +24,8 @@ router = APIRouter()
 
 
 SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:
+    raise RuntimeError("SECRET_KEY is not set. Add it to your .env file.")
 ALGORITHM="HS256"
 
 oauth2_scheme=OAuth2PasswordBearer(tokenUrl="token")  #unused since i switched to http

@@ -50,6 +50,11 @@ Open http://localhost:3000.
   `API_PORT=8010 docker compose up -d` and point the frontend at 8010.
 - "SECRET_KEY is not set": add it to `.env`.
 
+## Limits
+- Unpaid orders are cancelled and their stock released after 30 minutes
+  (checked at the next checkout or payment). Change with `RESERVATION_MINUTES`.
+- Customer images can be at most 5 MB.
+
 ## M-Pesa
 `MPESA_CALLBACK_URL` must be public and end in `/mpesa/callback`, without a `?`.
 The app adds its own secret token. Locally, use a tunnel.

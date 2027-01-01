@@ -11,6 +11,13 @@ from rate_limit import strict_limit, moderate_limit, low_limit
 
 router = APIRouter()
 
+MAX_IMAGE_BYTES = 5 * 1024 * 1024
+
+
+def check_image_size(image: UploadFile):
+    if image.size is None or image.size > MAX_IMAGE_BYTES:
+        raise HTTPException(status_code=413, detail="Image must be 5 MB or smaller.")
+
 # UPLOAD_FOLDER = "uploads"
 
 # os.makedirs(UPLOAD_FOLDER, exist_ok=True)  #creates a folder called uploads within project repo
@@ -234,6 +241,8 @@ async def upload_order_item_image(
             detail="Only image files are allowed"
         )
 
+    check_image_size(image)
+
     try:
             upload_result = cloudinary.uploader.upload(
                     image.file,
@@ -285,6 +294,8 @@ def upload_custom_image( image: UploadFile = File(...),
          raise HTTPException( status_code=400, detail="Invalid image." ) 
      if not image.content_type.startswith("image/"): 
         raise HTTPException( status_code=400, detail="Only image files are allowed." )
+     check_image_size(image)
+
      try: 
             result = cloudinary.uploader.upload( image.file, folder="no-limits/custom-images" ) 
             return { "message": "Custom image uploaded successfully.", "image_url": result["secure_url"] } 

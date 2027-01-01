@@ -281,6 +281,15 @@ def initiate_stk_push(
             detail="This order has already been paid."
         )
 
+    # a failed payment released the stock, so reserve it again before retrying
+    retrying = order.payment_status == "Failed"
+    if retrying:
+        for item in order.items:
+            product = item.product
+            if not product or product.stock - product.reserved_stock < item.quantity:
+                raise HTTPException(status_code=400, detail="Not enough stock to retry this order.")
+            product.reserved_stock += item.quantity
+
     # =================================================
     # CHECK AMOUNT
     # =================================================

@@ -159,6 +159,7 @@ def delete_order(order_id,session=Depends(get_db)):
     if not order:
         raise HTTPException(status_code=404, detail="Order not found")
 
+    release_reservation(session, order, "Cancelled")
     session.delete(order)
     session.commit()
 
